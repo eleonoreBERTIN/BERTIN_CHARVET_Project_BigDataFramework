@@ -1,27 +1,28 @@
-# Big Data Project – ECE ING4
+# Big Data Project – ECE ING4 · Is expensive wine worth it?
 
 ## Authors
 - BERTIN Éléonore
 - CHARVET Andréa
 
 ## Prerequisites
-_TODO_
+- Onyxia account with S3 (MinIO) storage
+- Python 3.11+, Spark (details to come with the pipeline)
 
 ## Dataset
-| Field | Value |
-|---|---|
-| Name | _TODO_ |
-| URL | _TODO_ |
-| License | _TODO_ |
-| Download date | _TODO_ |
-| Size | _TODO_ |
+Three public Kaggle datasets, **4.13 MB in total** (downloaded 2026-11-27):
+
+| Name | URL | License | Size |
+|---|---|---|---|
+| Vivino France – all wines (30,018 wines: price €, rating, region, type) | https://www.kaggle.com/datasets/fredericqiu/vivinoallwineexportfrance | Other – educational use only (see dataset description) | 2.56 MB |
+| Consumer vs Critic: Wine-Searcher 2026 (critic score /100 vs Vivino rating /5) | https://www.kaggle.com/datasets/mrbridge/consumer-vs-critic-wine-searcher-2026 | CC BY-SA 4.0 | 0.17 MB |
+| Vivino Wine Data – Top 10 countries (12,205 wines: grape, natural wine) | https://www.kaggle.com/datasets/joshuakalobbowles/vivino-wine-data-top-10-countries-exchina | CC BY 4.0 | 1.40 MB |
 
 ## Problem statement
-_TODO (3 sentences max)_
+Does paying more for a wine actually buy a better wine, and which regions are overpriced compared to their ratings? Do professional critics and the general public agree, or are consumer ratings biased (sweetness, popularity, "natural" label)? We build a "fair price" for each wine from its rating and flag the best deals and the worst rip-offs.
 
 ## S3 paths
-- Raw: `s3://<bucket>/<prefix>/raw/` _TODO_
-- Processed: `s3://<bucket>/<prefix>/processed/` _TODO_
+- Raw: `s3://<bucket>/wine/raw/` _TODO_
+- Processed: `s3://<bucket>/wine/processed/` _TODO_
 
 ## Reproduction
 _TODO: step-by-step commands_
