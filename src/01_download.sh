@@ -8,6 +8,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 DATASETS=(
   "fredericqiu/vivinoallwineexportfrance"
   "joshuakalobbowles/vivino-wine-data-top-10-countries-exchina"
+  "zhenyulin/whitewinepricerating"
 )
 
 mkdir -p "$OUT"
