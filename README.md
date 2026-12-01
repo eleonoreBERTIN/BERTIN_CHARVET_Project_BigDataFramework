@@ -6,7 +6,8 @@
 
 ## Prerequisites
 - Onyxia account with S3 (MinIO) storage
-- Python 3.11+, Spark (details to come with the pipeline)
+- Python 3.11+, Java 17, `pip install -r src/requirements.txt` (PySpark 3.5)
+- On Onyxia: a service with `mc` and the S3 env vars (`LAB_BUCKET_NAME`, `AWS_*`)
 
 ## Dataset
 Four public Kaggle datasets, **4.98 MB in total** (downloaded 2026-11-27):
@@ -22,15 +23,20 @@ Four public Kaggle datasets, **4.98 MB in total** (downloaded 2026-11-27):
 Does paying more for a wine actually buy a better wine, and which regions are overpriced compared to their ratings? Do professional critics and the general public agree, or are consumer ratings biased (sweetness, popularity, "natural" label)? We build a "fair price" for each wine from its rating and flag the best deals and the worst rip-offs.
 
 ## S3 paths
-- Raw: `s3://<bucket>/wine/raw/` _TODO_
-- Processed: `s3://<bucket>/wine/processed/` _TODO_
+- Raw: `s3://$LAB_BUCKET_NAME/wine/raw/`
+- Processed: `s3://$LAB_BUCKET_NAME/wine/processed/silver/` (cleaned) and `.../processed/gold/` (results)
 
 ## Reproduction
 1. Download raw data (no Kaggle account needed), checks the 1–5 MB rule:
    ```bash
    bash src/01_download.sh        # -> data/raw/
    ```
-2. _TODO: upload to S3, run pipeline_
+2. Upload raw data to S3: `bash src/02_upload_s3.sh $LAB_BUCKET_NAME`
+3. Clean the 4 sources into Parquet (silver), logs data quality counts:
+   ```bash
+   python src/03_silver.py        # add WINE_ROOT=data to run locally without S3
+   ```
+4. _TODO: gold tables and verification_
 
 ## Repository structure
 ```text
