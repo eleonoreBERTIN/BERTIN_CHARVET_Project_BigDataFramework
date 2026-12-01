@@ -36,7 +36,11 @@ Does paying more for a wine actually buy a better wine, and which regions are ov
    ```bash
    python src/03_silver.py        # add WINE_ROOT=data to run locally without S3
    ```
-4. _TODO: gold tables and verification_
+4. Compute the result tables (gold): price buckets, fair price / deals, overpriced regions, critics vs public, natural wine, vintage effect:
+   ```bash
+   python src/04_gold.py
+   ```
+5. _TODO: independent verification_
 
 ## Repository structure
 ```text
