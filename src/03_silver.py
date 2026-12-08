@@ -109,9 +109,10 @@ critic = (viv.select(
         blank_to_null("country").alias("country"))
     .join(ws.select(
         F.trim("inputValue").alias("key"),
-        F.col("score").cast("double").alias("critic_score"),
-        F.col("criticReviewsCount").cast("int").alias("critic_n_reviews"),
-        F.col("cheapestPriceAmount").cast("double").alias("price"),
+        # Counts are stored as "10.0" and some cells are empty: Spark 4 (ANSI mode) refuses both in a cast.
+        blank_to_null("score").cast("double").alias("critic_score"),
+        blank_to_null("criticReviewsCount").cast("double").cast("int").alias("critic_n_reviews"),
+        blank_to_null("cheapestPriceAmount").cast("double").alias("price"),
         F.trim("cheapestPriceCurrency").alias("currency")), "key")
     .filter("critic_score is not null and public_rating > 0").drop("key").dropDuplicates(["wine"]))
 log("critic_vs_public matched rows:", critic.count(), "of", viv.count(), "Vivino rows")
