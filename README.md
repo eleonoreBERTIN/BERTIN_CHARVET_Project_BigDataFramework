@@ -40,7 +40,13 @@ Does paying more for a wine actually buy a better wine, and which regions are ov
    ```bash
    python src/04_gold.py
    ```
-5. _TODO: independent verification_
+5. Independent verification: recompute the price buckets with pandas from the raw CSV and compare with the Spark gold table (fails with an assertion error on any mismatch):
+   ```bash
+   mc cp --recursive s3/$LAB_BUCKET_NAME/wine/processed/gold/price_buckets/ data/processed/gold/price_buckets/
+   python src/05_verify.py        # prints "VERIFIED: ..." when both agree
+   ```
+
+Restart: steps 3 and 4 overwrite their output, so any step can be rerun alone once its input exists.
 
 ## Repository structure
 ```text
