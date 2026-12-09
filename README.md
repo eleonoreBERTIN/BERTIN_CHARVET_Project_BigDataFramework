@@ -6,8 +6,10 @@
 
 ## Prerequisites
 - Onyxia account with S3 (MinIO) storage
-- Python 3.11+, Java 17, `pip install -r src/requirements.txt` (PySpark 3.5)
+- Python 3.11+, Java 17, `pip install -r src/requirements.txt` (tested with PySpark 3.5 locally and 4.1.1 on Onyxia)
 - On Onyxia: a service with `mc` and the S3 env vars (`LAB_BUCKET_NAME`, `AWS_*`)
+- On Onyxia, the default service limit (2 GiB) is too small for VS Code + Spark: before steps 3-4, run `export PYSPARK_SUBMIT_ARGS="--driver-memory 512m --conf spark.driver.memoryOverhead=256m pyspark-shell"`
+- If S3 answers "access key ID does not exist", reload the credentials: Onyxia > Data storage > settings of the "default" profile > "AWS CLI / shared profile", paste it in the terminal
 
 ## Dataset
 Four public Kaggle datasets, **4.98 MB in total** (downloaded 2026-11-27):
@@ -31,6 +33,7 @@ Does paying more for a wine actually buy a better wine, and which regions are ov
    ```bash
    bash src/01_download.sh        # -> data/raw/
    ```
+   Kaggle answers HTTP 404 to downloads coming from the Onyxia cluster: run this step on a personal computer, zip `data/raw/`, drag the zip into the Onyxia VS Code service and unzip it into `data/` before step 2.
 2. Upload raw data to S3: `bash src/02_upload_s3.sh $LAB_BUCKET_NAME`
 3. Clean the 4 sources into Parquet (silver), logs data quality counts:
    ```bash
@@ -53,5 +56,5 @@ Restart: steps 3 and 4 overwrite their output, so any step can be rerun alone on
 ├── README.md
 ├── evidence/   # numbered screenshots 01_..., 02_...
 ├── src/        # all code
-└── k8s/        # Kubernetes manifests
+└── k8s/        # empty: Spark runs in local mode inside the vscode-pyspark service, no manifest was needed
 ```

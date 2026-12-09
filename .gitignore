@@ -1,6 +1,7 @@
 # Data (raw data lives on S3, not in git)
 data/
 *.parquet
+logs/
 
 # Python
 __pycache__/
