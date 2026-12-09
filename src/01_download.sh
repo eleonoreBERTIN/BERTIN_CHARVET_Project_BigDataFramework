@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Download the 3 raw Kaggle datasets into data/raw/ and check the 1-5 MB size rule.
+# Put the 4 raw datasets in data/raw/ (3 downloaded from Kaggle, 1 copied from src/data_mirror/) and check the 1-5 MB size rule.
 # Usage: bash src/01_download.sh [output_dir]   (no Kaggle account needed)
 set -euo pipefail
 
