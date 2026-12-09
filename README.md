@@ -5,7 +5,7 @@
 - CHARVET Andréa
 
 ## Prerequisites
-- Onyxia account with S3 (MinIO) storage
+- Onyxia account with S3 storage
 - Python 3.11+, Java 17, `pip install -r src/requirements.txt` (tested with PySpark 3.5 locally and 4.1.1 on Onyxia)
 - On Onyxia: a service with `mc` and the S3 env vars (`LAB_BUCKET_NAME`, `AWS_*`)
 - On Onyxia, the default service limit (2 GiB) is too small for VS Code + Spark: before steps 3-4, run `export PYSPARK_SUBMIT_ARGS="--driver-memory 512m --conf spark.driver.memoryOverhead=256m pyspark-shell"`
@@ -25,6 +25,7 @@ Four public Kaggle datasets, **4.98 MB in total** (downloaded 2026-11-27):
 Does paying more for a wine actually buy a better wine, and which regions are overpriced compared to their ratings? Do professional critics and the general public agree, or are consumer ratings biased (sweetness, popularity, "natural" label)? We build a "fair price" for each wine from its rating and flag the best deals and the worst rip-offs.
 
 ## S3 paths
+- Bucket: `$LAB_BUCKET_NAME` (ours: `user-e-bertin-ece`)
 - Raw: `s3://$LAB_BUCKET_NAME/wine/raw/`
 - Processed: `s3://$LAB_BUCKET_NAME/wine/processed/silver/` (cleaned) and `.../processed/gold/` (results)
 
@@ -47,6 +48,10 @@ Does paying more for a wine actually buy a better wine, and which regions are ov
    ```bash
    mc cp --recursive s3/$LAB_BUCKET_NAME/wine/processed/gold/price_buckets/ data/processed/gold/price_buckets/
    python src/05_verify.py        # prints "VERIFIED: ..." when both agree
+   ```
+6. Benchmark (alternatives compared on the same question): pandas vs Spark on the raw CSV vs Spark on the silver Parquet, run time and storage size (checks that all three give the same result):
+   ```bash
+   python src/06_benchmark.py
    ```
 
 Restart: steps 3 and 4 overwrite their output, so any step can be rerun alone once its input exists.
